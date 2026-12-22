@@ -1,47 +1,172 @@
-a, body, textarea {
-
-	font: normal 1em Verdana, Arial, Helvetica;
-	color: #111111;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-td {
-	font-size: 1em;
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Verdana, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #111827;
+  background-color: #e5e7eb;
 }
 
-
-td.soft{
-	padding-left:20px;
-	letter-spacing:15px;
-	font-family: "Comic Sans MS", cursive, sans-serif;	
-	font-size: 3em;
-	font-weight: bold;	
-	}
-	
-td.logo {
-	font-family: "Comic Sans MS", cursive, sans-serif;
-	font-size: 3em;
-	text-align: center;
-	font-weight: bold;
-	color: white;
-	background-color: #008000;
-	width:  1.5em;
-	height: 1.5em;
+.page-wrap {
+  width: 100%;
+  max-width: 680px;
 }
 
-tr.LogoArea > td {
-  	padding: 1em;
-  	background-color: white;
+.updated {
+  margin: 0 0 8px;
+  text-align: right;
+  font-size: 0.75rem;
+  color: #4b5563;
 }
 
-tr.TextArea > td {
-	font-size: 20px;
-  	padding: 1em;
-  	background-color: silver;
-  	line-height: 130%
+.card {
+  background-color: #ffffff;
+  border: 1px solid #1f2937;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
 }
 
-table.border {
-	margin-top: 100px;	
-	border: 1px solid black ;
-	#border-radius: 20px ;
+.card-header {
+  padding: 28px 28px 22px;
+  background-color: #ffffff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  background-color: #008000;
+  color: #ffffff;
+  font-size: 2.25rem;
+  font-weight: 800;
+  border-radius: 8px;
+  line-height: 1;
+}
+
+.wordmark {
+  padding-left: 8px;
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: #111827;
+  line-height: 1;
+}
+
+.ltd {
+  align-self: flex-end;
+  padding-bottom: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.tagline {
+  margin: 14px 0 0;
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.divider {
+  height: 5px;
+  background-color: #008000;
+}
+
+.card-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 28px;
+  background-color: #f3f4f6;
+}
+
+.block {
+  font-style: normal;
+}
+
+.block h2 {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #008000;
+}
+
+.block p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.contact {
+  text-align: right;
+}
+
+.email-row {
+  margin-top: 12px !important;
+}
+
+a {
+  color: #111827;
+  text-decoration: none;
+  border-bottom: 1px solid #9ca3af;
+}
+
+a:hover,
+a:focus-visible {
+  color: #008000;
+  border-bottom-color: #008000;
+}
+
+.card-footer {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #4b5563;
+}
+
+.card-footer p {
+  margin: 2px 0;
+}
+
+@media (max-width: 560px) {
+  .card-body {
+    grid-template-columns: 1fr;
+  }
+
+  .contact {
+    text-align: left;
+  }
+
+  .tile {
+    width: 48px;
+    height: 48px;
+    font-size: 1.8rem;
+  }
+
+  .wordmark {
+    font-size: 1.8rem;
+    letter-spacing: 0.2em;
+  }
 }
