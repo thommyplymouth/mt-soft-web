@@ -1,0 +1,47 @@
+a, body, textarea {
+
+	font: normal 1em Verdana, Arial, Helvetica;
+	color: #111111;
+}
+
+td {
+	font-size: 1em;
+}
+
+
+td.soft{
+	padding-left:20px;
+	letter-spacing:15px;
+	font-family: "Comic Sans MS", cursive, sans-serif;	
+	font-size: 3em;
+	font-weight: bold;	
+	}
+	
+td.logo {
+	font-family: "Comic Sans MS", cursive, sans-serif;
+	font-size: 3em;
+	text-align: center;
+	font-weight: bold;
+	color: white;
+	background-color: #008000;
+	width:  1.5em;
+	height: 1.5em;
+}
+
+tr.LogoArea > td {
+  	padding: 1em;
+  	background-color: white;
+}
+
+tr.TextArea > td {
+	font-size: 20px;
+  	padding: 1em;
+  	background-color: silver;
+  	line-height: 130%
+}
+
+table.border {
+	margin-top: 100px;	
+	border: 1px solid black ;
+	#border-radius: 20px ;
+}
