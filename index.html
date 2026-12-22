@@ -40,14 +40,8 @@
 
         <div class="block contact">
           <h2>Contact</h2>
-          <p>
-            Tel.: <a href="tel:+441752710170">+44 (1752) 710170</a><br>
-            Mobile: <a href="tel:+447765150203">+44 (776) 5150203</a><br>
-            VoIP: <a href="tel:+4959719479001">+49 (5971) 9479001</a>
-          </p>
-          <p class="email-row">
-            <a href="mailto:thomas.gehrmann@mt-soft.net">thomas.gehrmann@mt-soft.net</a>
-          </p>
+          <div id="contact-lines"></div>
+          <noscript><p>Please enable JavaScript to view contact details.</p></noscript>
         </div>
       </section>
     </main>
@@ -57,5 +51,35 @@
       <p>Copyright &copy; 1999&ndash;2026 MT-Soft Ltd.</p>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var dec = function (b) { return atob(b).split("").reverse().join(""); };
+      var items = [
+        { l: "Tel.: ", d: "MDcxMDE3ICkyNTcxKCA0NCs=", h: "MDcxMDE3MjU3MTQ0KzpsZXQ=" },
+        { l: "Mobile: ", d: "MzAyMDUxNSApNjc3KCA0NCs=", h: "MzAyMDUxNTY3NzQ0KzpsZXQ=" },
+        { l: "VoIP: ", d: "MTAwOTc0OSApMTc5NSggOTQr", h: "MTAwOTc0OTE3OTU5NCs6bGV0" },
+        { l: "", d: "dGVuLnRmb3MtdG1Abm5hbXJoZWcuc2Ftb2h0", h: "dGVuLnRmb3MtdG1Abm5hbXJoZWcuc2Ftb2h0Om90bGlhbQ==", email: true }
+      ];
+      var box = document.getElementById("contact-lines");
+      if (!box) return;
+      var p = document.createElement("p");
+      items.forEach(function (it, idx) {
+        if (it.email) {
+          box.appendChild(p);
+          p = document.createElement("p");
+          p.className = "email-row";
+        } else if (idx > 0) {
+          p.appendChild(document.createElement("br"));
+        }
+        if (it.l) p.appendChild(document.createTextNode(it.l));
+        var a = document.createElement("a");
+        a.href = dec(it.h);
+        a.textContent = dec(it.d);
+        p.appendChild(a);
+      });
+      box.appendChild(p);
+    })();
+  </script>
 </body>
 </html>
